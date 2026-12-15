@@ -1,9 +1,13 @@
+import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 import XCTest
 @testable import Merche
 
 final class GarageTests: XCTestCase {
     func sample() throws -> Snapshot {
-        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "Sample Garage", withExtension: "json"))
+        let url = try XCTUnwrap(Bundle.fixtures.url(forResource: "Sample Garage", withExtension: "json"))
         return try Snapshot.read(Data(contentsOf: url))
     }
 
@@ -126,7 +130,7 @@ final class GarageTests: XCTestCase {
     }
 
     func testAllBinaryAndVEPFields() throws {
-        let fixture = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "telemetry", withExtension: "pb"))
+        let fixture = try XCTUnwrap(Bundle.fixtures.url(forResource: "telemetry", withExtension: "pb"))
         let events = try StatusEvent.read(Data(contentsOf: fixture))
         XCTAssertEqual(events.count, 2)
         let typedReadings = try XCTUnwrap(events.first { $0.branch == .typed }?.changes.first?.readings)
@@ -281,7 +285,7 @@ final class GarageTests: XCTestCase {
         XCTAssertTrue(store.data.garage.vehicles.isEmpty)
         XCTAssertNil(store.selected)
         XCTAssertNil(store.warning)
-        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "Sample Garage", withExtension: "json"))
+        let url = try XCTUnwrap(Bundle.fixtures.url(forResource: "Sample Garage", withExtension: "json"))
         try store.importSnapshot(url)
         store.selected = "DEMO-EQE"
         let reload = GarageStore(directory: dir, defaults: prefs)
@@ -477,7 +481,7 @@ final class GarageTests: XCTestCase {
         let dir = FileManager.default.temporaryDirectory.appending(path: suite)
         defer { defaults.removePersistentDomain(forName: suite); try? FileManager.default.removeItem(at: dir) }
         let store = GarageStore(directory: dir, defaults: defaults)
-        let file = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "Sample Garage", withExtension: "json"))
+        let file = try XCTUnwrap(Bundle.fixtures.url(forResource: "Sample Garage", withExtension: "json"))
         try store.importSnapshot(file)
         func send(_ n: Int64, _ data: [String: JSONValue], branch: StatusEvent.Branch = .typed,
                   vehicle: String = "DEMO-G", full: Bool = false) {
@@ -777,4 +781,16 @@ final class MockHTTP: URLProtocol {
         client?.urlProtocolDidFinishLoading(self)
     }
     override func stopLoading() {}
+}
+
+extension Bundle {
+    /// Test fixtures such as Sample Garage.json: the Xcode test bundle,
+    /// or SwiftPM's resource bundle in Package.swift builds.
+    static var fixtures: Bundle {
+        #if SWIFT_PACKAGE
+        .module
+        #else
+        Bundle(for: GarageTests.self)
+        #endif
+    }
 }

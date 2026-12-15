@@ -1,3 +1,7 @@
+import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 import XCTest
 @testable import Merche
 
@@ -145,7 +149,7 @@ final class SnapshotTests: XCTestCase {
                 .init(identifier: "COMUN", full: true, readings: ["soc": .int(Int64(value))])]), account: account)
         }
         store.selectAccount("segunda", for: "COMUN")
-        let sample = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "Sample Garage", withExtension: "json"))
+        let sample = try XCTUnwrap(Bundle.fixtures.url(forResource: "Sample Garage", withExtension: "json"))
         try store.importSnapshot(sample)
         let isOpen = try open()
         XCTAssertEqual(isOpen.source, .file(sample.lastPathComponent))

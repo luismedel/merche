@@ -1,4 +1,6 @@
+#if canImport(SwiftUI)
 import SwiftUI
+#endif
 
 struct LevelColor {
     let name: String
@@ -32,6 +34,7 @@ struct LevelColor {
     }
 }
 
+#if canImport(SwiftUI)
 struct ColorLevelIndicator: View {
     let level: LevelColor
 
@@ -54,3 +57,4 @@ struct ColorLevelIndicator: View {
         .accessibilityLabel(Text(level.text))
     }
 }
+#endif

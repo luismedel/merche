@@ -11,6 +11,7 @@
 "%@ cuentas" = "%@ comptes";
 "%@ de %@" = "%@ de %@";
 "%@ elementos" = "%@ elements";
+"%@ lecturas" = "%@ lectures";
 "%@ muestras" = "%@ mostres";
 "%@ · Nivel %@ de %@" = "%@ · Nivell %@ de %@";
 ", hora" = ", hora";
@@ -33,6 +34,7 @@
 "Abierto" = "Obert";
 "Abierto del todo" = "Obert del tot";
 "Abre el documento en el navegador" = "Obre el document al navegador";
+"Abrir en el mapa" = "Obre al mapa";
 "Abrir en el navegador · " = "Obre al navegador · ";
 "Abrir techo solar" = "Obre el sostre solar";
 "Abrir ventanillas" = "Obre les finestres";
@@ -52,6 +54,7 @@
 "Aceptado" = "Acceptat";
 "Aceptar" = "D’acord";
 "Acerca de Merche" = "Quant a Merche";
+"Acercar" = "Apropa";
 "Acondicionar batería" = "Condiciona la bateria";
 "Acondicionar batería de alta tensión" = "Condiciona la bateria d’alta tensió";
 "Activa" = "Activa";
@@ -74,6 +77,7 @@
 "Ajustar techo solar" = "Ajusta el sostre solar";
 "Ajustar temperatura por zona" = "Ajusta la temperatura per zona";
 "Ajustar ventanillas" = "Ajusta les finestres";
+"Alejar" = "Allunya";
 "Alguna abierta" = "Alguna d’oberta";
 "Alias del conductor" = "Àlies del conductor";
 "Alta" = "Alta";
@@ -173,6 +177,7 @@
 "Claro" = "Clar";
 "Clase S" = "Classe S";
 "Claxon" = "Clàxon";
+"Cliente no oficial de Mercedes me. No está afiliado a Mercedes-Benz." = "Client no oficial de Mercedes me. No està afiliat a Mercedes-Benz.";
 "Clima" = "Clima";
 "Climatización" = "Climatització";
 "Climatización del habitáculo" = "Climatització de l’habitacle";
@@ -303,6 +308,7 @@
 "El canal del vehículo está desconectado. Pulsa Actualizar para volver a conectarlo." = "El canal del vehicle està desconnectat. Prem Actualitza per tornar-lo a connectar.";
 "El histórico se crea al recibir lecturas de Mercedes me." = "L’historial es crea en rebre lectures de Mercedes me.";
 "El identificador del vehículo no es válido para esta consulta." = "L’identificador del vehicle no és vàlid per a aquesta consulta.";
+"El llavero está bloqueado. Desbloquéalo y vuelve a intentarlo." = "El clauer està bloquejat. Desbloqueja'l i torna-ho a provar.";
 "El mando o sus condiciones han cambiado. Pulsa Actualizar para volver a consultar los mandos." = "El comandament o les condicions han canviat. Prem Actualitza per tornar a consultar els comandaments.";
 "El servicio devolvió datos con un formato inesperado." = "El servei ha retornat dades amb un format inesperat.";
 "El servicio rechazó las credenciales de acceso." = "El servei ha rebutjat les credencials d’accés.";
@@ -323,6 +329,7 @@
 "En carga" = "En càrrega";
 "En casa" = "A casa";
 "En curso" = "En curs";
+"En el modo de demostración no se puede entrar con Mercedes me." = "En el mode de demostració no es pot entrar amb Mercedes me.";
 "En el trabajo" = "A la feina";
 "En los vehículos compartidos, elige la cuenta junto a la matrícula." = "En els vehicles compartits, tria el compte al costat de la matrícula.";
 "En marcha" = "En marxa";
@@ -395,6 +402,7 @@
 "Identificadores de las solicitudes" = "Identificadors de les sol·licituds";
 "Idioma" = "Idioma";
 "Imagen del vehículo" = "Imatge del vehicle";
+"Importar instantánea" = "Importa una instantània";
 "Importar instantánea…" = "Importa una instantània…";
 "Inactiva" = "Inactiva";
 "Inclinación parcial" = "Inclinació parcial";
@@ -424,6 +432,7 @@
 "La consulta no devolvió datos de consumo." = "La consulta no ha retornat dades de consum.";
 "La cuenta no tiene acceso a este recurso." = "El compte no té accés a aquest recurs.";
 "La foto no se descarga en este Mac." = "La foto no es descarrega en aquest Mac.";
+"La foto no se descarga en este equipo." = "La foto no es descarrega en aquest ordinador.";
 "La orden anterior sigue sin confirmación. Comprueba el estado del vehículo antes de enviar otra." = "L’ordre anterior continua sense confirmació. Comprova l’estat del vehicle abans d’enviar-ne una altra.";
 "La orden se aplicará a todas las puertas." = "L’ordre s’aplicarà a totes les portes.";
 "La sesión ha caducado." = "La sessió ha caducat.";
@@ -513,6 +522,7 @@
 "No se pudo conectar con Mercedes me." = "No s’ha pogut connectar a Mercedes me.";
 "No se pudo consultar el estado. " = "No s’ha pogut consultar l’estat. ";
 "No se pudo consultar la base de este Mac." = "No s’ha pogut consultar la base de dades d’aquest Mac.";
+"No se pudo consultar la base de este equipo." = "No s’ha pogut consultar la base de dades d’aquest ordinador.";
 "No se pudo consultar la base local." = "No s’ha pogut consultar la base de dades local.";
 "No se pudo consultar la lista. %@ Introduce el identificador de Mercedes me." = "No s’ha pogut consultar la llista. %@ Introdueix l’identificador de Mercedes me.";
 "No se pudo eliminar la copia local de la cuenta." = "No s’ha pogut eliminar la còpia local del compte.";
@@ -526,6 +536,7 @@
 "No se pudo validar la respuesta." = "No s’ha pogut validar la resposta.";
 "Nombre" = "Nom";
 "Nombre de la cuenta en este Mac" = "Nom del compte en aquest Mac";
+"Nombre de la cuenta en este equipo" = "Nom del compte en aquest ordinador";
 "Normal" = "Normal";
 "Número" = "Número";
 "Número de aplicación" = "Número d’aplicació";
@@ -624,6 +635,7 @@
 "Salida única" = "Sortida única";
 "Salidas semanales" = "Sortides setmanals";
 "Se eliminarán el acceso del llavero y la instantánea de esta cuenta. El histórico seguirá en este Mac." = "S’eliminaran l’accés del clauer i la instantània d’aquest compte. L’historial es conservarà en aquest Mac.";
+"Se eliminarán el acceso guardado y la instantánea de esta cuenta. El histórico seguirá en este equipo." = "S’eliminaran l’accés desat i la instantània d’aquest compte. L’historial es conservarà en aquest ordinador.";
 "Secuencia incompleta · actualiza la conexión" = "Seqüència incompleta · Actualitza la connexió";
 "Segmento" = "Segment";
 "Segundo apellido" = "Segon cognom";
@@ -639,11 +651,14 @@
 "Servicio inactivo" = "Servei inactiu";
 "Sesión en el llavero" = "Sessió al clauer";
 "Sesión en este Mac" = "Sessió en aquest Mac";
+"Sesión en este equipo" = "Sessió en aquest ordinador";
+"Sesión guardada" = "Sessió desada";
 "Sesión renovada" = "Sessió renovada";
 "Señal" = "Senyal";
 "Señal adicional" = "Senyal addicional";
 "Señales" = "Senyals";
 "Señales distintas" = "Senyals diferents";
+"Señales recibidas" = "Senyals rebuts";
 "Señalizar la posición del vehículo" = "Senyalitza la posició del vehicle";
 "Sin aceptar" = "Sense acceptar";
 "Sin actualizaciones pendientes para esta acción." = "Cap actualització pendent per a aquesta acció.";
@@ -670,6 +685,7 @@
 "Sin lecturas disponibles" = "No hi ha lectures disponibles";
 "Sin lecturas en este periodo." = "Sense lectures en aquest període.";
 "Sin lecturas guardadas en este Mac." = "No hi ha lectures desades en aquest Mac.";
+"Sin lecturas guardadas en este equipo." = "No hi ha lectures desades en aquest ordinador.";
 "Sin mandos disponibles" = "Cap comandament disponible";
 "Sin permiso para consultar este dato." = "No tens permís per consultar aquesta dada.";
 "Sin recibir" = "Sense rebre";
@@ -730,6 +746,7 @@
 "Tratamiento" = "Tractament";
 "Turquesa" = "Turquesa";
 "Título" = "Títol";
+"Ubicación" = "Ubicació";
 "Una vez" = "Un cop";
 "Una vez y eliminar" = "Un cop i elimina";
 "Unidad %@" = "Unitat %@";

@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 struct AppIdentifiers: Codable, Equatable {
     private enum CodingKeys: String, CodingKey {

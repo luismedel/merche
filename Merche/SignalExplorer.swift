@@ -1,4 +1,7 @@
+import Foundation
+#if canImport(SwiftUI)
 import SwiftUI
+#endif
 
 struct SignalRow: Identifiable {
     let key: String
@@ -75,6 +78,7 @@ struct SignalRow: Identifiable {
     }
 }
 
+#if canImport(SwiftUI)
 struct SignalExplorer: View {
     let v: Vehicle
     @EnvironmentObject var store: GarageStore
@@ -170,3 +174,4 @@ struct SignalDetail: View {
         .onChange(of: debug) { if !debug { dismiss() } }
     }
 }
+#endif

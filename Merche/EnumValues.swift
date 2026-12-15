@@ -2,7 +2,7 @@ import Foundation
 
 enum EnumValues {
     private static let labels: [String: String] = {
-        guard let url = Bundle.main.url(forResource: "TelemetryValues", withExtension: "json"),
+        guard let url = Bundle.resources.url(forResource: "TelemetryValues", withExtension: "json"),
               let data = try? Data(contentsOf: url),
               let table = try? JSONDecoder().decode([String: String].self, from: data) else { return [:] }
         return table

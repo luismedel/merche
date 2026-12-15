@@ -61,7 +61,7 @@ struct Definition: Decodable {
 }
 enum Schema {
     static let types: [String: Definition] = {
-        guard let url = Bundle.main.url(forResource: "Schema", withExtension: "json"),
+        guard let url = Bundle.resources.url(forResource: "Schema", withExtension: "json"),
               let data = try? Data(contentsOf: url),
               let types = try? JSONDecoder().decode([String: Definition].self, from: data) else {
             preconditionFailure("Missing telemetry schema")
@@ -69,4 +69,16 @@ enum Schema {
         return types
     }()
     static let catalog = Dictionary(uniqueKeysWithValues: (types["VehicleStatusUpdate"]?.fields ?? [:]).map { ($0.value.key, $0.value.type) })
+}
+
+extension Bundle {
+    /// Merche's resources: the app bundle in Xcode builds, and SwiftPM's
+    /// resource bundle in Package.swift builds, such as on Linux.
+    static var resources: Bundle {
+        #if SWIFT_PACKAGE
+        .module
+        #else
+        .main
+        #endif
+    }
 }

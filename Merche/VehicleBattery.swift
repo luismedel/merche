@@ -1,4 +1,6 @@
+#if canImport(SwiftUI)
 import SwiftUI
+#endif
 
 struct VehicleCharge {
     enum ChargeState { case level, charging, pause, error }
@@ -55,6 +57,7 @@ struct VehicleCharge {
     }
 }
 
+#if canImport(SwiftUI)
 struct VehicleBattery: View {
     let charge: VehicleCharge
 
@@ -79,3 +82,4 @@ struct VehicleBattery: View {
             .accessibilityHidden(true)
     }
 }
+#endif

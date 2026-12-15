@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Queue runs instead of cancelling them: macOS runners can take a while to start,
+# and a cancelled macOS job leaves a commit without a macOS build.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  macos:
+    name: macOS app (build and test)
+    # macos-26 jobs stayed queued with no runner; macos-15 also ships Xcode 26.
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Select Xcode 26
+        run: |
+          ls -d /Applications/Xcode*.app
+          xcode="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)"
+          if [ -z "$xcode" ]; then echo "::error::No Xcode 26 on this runner image"; exit 1; fi
+          sudo xcode-select -s "$xcode/Contents/Developer"
+          xcodebuild -version
+
+      - name: Build and test
+        # Same command as the README's Development section.
+        run: |
+          set -o pipefail
+          xcodebuild -project Merche.xcodeproj -scheme Merche \
+            -destination 'platform=macOS' -derivedDataPath DerivedData \
+            -parallel-testing-enabled NO test 2>&1 | tee xcodebuild.log | grep -E '^(Test Suite|Test Case .*(failed|error)|.*error:|\*\* )' || true
+          grep -q '\*\* TEST SUCCEEDED \*\*' xcodebuild.log
+
+  linux:
+    name: Linux app and shared code (build and test)
+    runs-on: ubuntu-24.04
+    container: swift:6.3-noble
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install system libraries
+        run: |
+          apt-get update -q
+          apt-get install -yq --no-install-recommends pkg-config libsqlite3-dev libssl-dev \
+            libsecret-1-dev libgdk-pixbuf-2.0-dev libarchive-dev libadwaita-1-dev libwebkitgtk-6.0-dev \
+            libsoup-3.0-dev glib-networking openssl dbus gnome-keyring libsecret-tools xvfb xauth
+
+      - name: Check generated image resources
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          Linux/Scripts/generate-image-resources.sh
+          git diff --exit-code Linux/Shims/ImageResource.swift
+
+      - name: Build
+        run: swift build --build-tests
+
+      - name: Test
+        # The tests expect Spanish, like the Xcode scheme. The keychain tests need a
+        # Secret Service, so run them in a private D-Bus session with an unlocked keyring.
+        # The GTK tests run on a virtual X display, and fail rather than skip without one.
+        env:
+          LANGUAGE: es
+          LANG: es_ES.UTF-8
+          GDK_BACKEND: x11
+          GSK_RENDERER: cairo
+          MERCHE_REQUIRE_DISPLAY: "1"
+        # Unlocking with a password creates the login keyring that libsecret stores into.
+        run: |
+          dbus-run-session -- sh -c '
+            set -e
+            printf "ci-keyring" | gnome-keyring-daemon --unlock --components=secrets >/dev/null
+            printf "check" | secret-tool store --label="CI keyring check" merche ci
+            test "$(secret-tool lookup merche ci)" = check
+            secret-tool clear merche ci
+            xvfb-run -a swift test'

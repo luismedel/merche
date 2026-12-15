@@ -1,3 +1,7 @@
+import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 import XCTest
 @testable import Merche
 
@@ -161,7 +165,11 @@ final class ProfileTests: XCTestCase {
         guard case .photo(let image) = try await client.fetchAccountSection(.photo, subject: nil) else {
             return XCTFail("Missing profile photo")
         }
+        #if canImport(ImageIO)
         XCTAssertEqual(image.width, 1)
+        #else
+        XCTAssertEqual(PixelBuffer(image)?.width, 1)
+        #endif
         XCTAssertThrowsError(try AccountResource.photo.parse(Data("sin imagen".utf8), subject: nil))
     }
 
@@ -172,7 +180,11 @@ final class ProfileTests: XCTestCase {
         guard case .photo(let image) = try await client.fetchAccountSection(.photo, subject: nil) else {
             return XCTFail("Missing photo after redirect")
         }
+        #if canImport(ImageIO)
         XCTAssertEqual(image.width, 1)
+        #else
+        XCTAssertEqual(PixelBuffer(image)?.width, 1)
+        #endif
         XCTAssertTrue(log.calls.isEmpty)
     }
 

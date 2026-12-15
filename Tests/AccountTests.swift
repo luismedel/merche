@@ -1,4 +1,10 @@
+#if canImport(SwiftUI)
 import SwiftUI
+#endif
+import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 import XCTest
 @testable import Merche
 
@@ -137,7 +143,7 @@ final class AccountTests: XCTestCase {
         XCTAssertTrue(store.accounts.allSatisfy { $0.isConnected && !$0.isConnecting })
         XCTAssertNotEqual(store.session, revision)
         XCTAssertEqual(store.garage.vehicles.count, 3)
-        let file = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "Sample Garage", withExtension: "json"))
+        let file = try XCTUnwrap(Bundle.fixtures.url(forResource: "Sample Garage", withExtension: "json"))
         try store.importSnapshot(file)
         XCTAssertTrue(store.accounts.isEmpty)
         XCTAssertNil(signIn.restore(in: store))

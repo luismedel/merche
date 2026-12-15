@@ -1,4 +1,6 @@
+#if canImport(SwiftUI)
 import SwiftUI
+#endif
 
 enum VehicleFamily: CaseIterable {
     case mercedes, eq, amg, maybach
@@ -37,6 +39,7 @@ enum VehicleFamily: CaseIterable {
     }
 }
 
+#if canImport(SwiftUI)
 struct FamilyBackground: View {
     let vehicle: Vehicle
     var body: some View {
@@ -49,3 +52,4 @@ struct FamilyBackground: View {
         .accessibilityHidden(true).allowsHitTesting(false)
     }
 }
+#endif

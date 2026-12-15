@@ -1,6 +1,8 @@
 import Foundation
 import Observation
+#if canImport(os)
 import os
+#endif
 
 enum Language: String, CaseIterable {
     case es, en, fr, pt, ca, de
@@ -36,7 +38,7 @@ enum Language: String, CaseIterable {
     }
 
     private static let resources = Dictionary(uniqueKeysWithValues: allCases.compactMap { language -> (Self, Bundle)? in
-        guard let path = Bundle.main.path(forResource: language.rawValue, ofType: "lproj"),
+        guard let path = Bundle.resources.path(forResource: language.rawValue, ofType: "lproj"),
               let bundle = Bundle(path: path) else { return nil }
         return (language, bundle)
     })
@@ -46,13 +48,48 @@ enum Language: String, CaseIterable {
     }
 
     static var current: Self { LanguagePreferences.shared.active }
+
+    /// The locale that service requests report in X-Locale.
+    static var systemLocale: Locale {
+        #if os(Linux)
+        // Linux Foundation reports en_001, which the service rejects with HTTP 400.
+        Locale.environmentLocale
+        #else
+        .autoupdatingCurrent
+        #endif
+    }
+
+    /// The user's region, such as `ES`.
+    static var systemRegion: String? {
+        #if os(Linux)
+        // Linux Foundation reports the region as 001. See Linux/Shims/Foundation.swift.
+        Locale.environmentRegion
+        #else
+        Locale.current.region?.identifier
+        #endif
+    }
+
+    /// The user's languages in order of preference.
+    static var systemLanguages: [String] {
+        #if os(Linux)
+        // Linux Foundation ignores the locale environment. See Linux/Shims/Foundation.swift.
+        Locale.environmentLanguages
+        #else
+        Locale.preferredLanguages
+        #endif
+    }
 }
 
 // Views observe language changes while telemetry and error handlers read the language
 // on other queues. Switching languages preserves the windows and the session.
 @Observable
 final class LanguagePreferences {
+    #if os(Linux)
+    // The Linux demo replaces it with one that keeps its choice in the demo's preferences.
+    nonisolated(unsafe) static var shared = LanguagePreferences()
+    #else
     static let shared = LanguagePreferences()
+    #endif
     private let defaults: UserDefaults
     private let key: String
     private let language: OSAllocatedUnfairLock<Language>
@@ -64,7 +101,7 @@ final class LanguagePreferences {
         }
     }
 
-    init(defaults: UserDefaults = .standard, key: String = "idioma", preferredLanguages: [String] = Locale.preferredLanguages) {
+    init(defaults: UserDefaults = .standard, key: String = "idioma", preferredLanguages: [String] = Language.systemLanguages) {
         let system = Language.preferred(preferredLanguages)
         let selection = defaults.string(forKey: key).flatMap(Language.init(rawValue:))
         self.defaults = defaults
@@ -79,7 +116,7 @@ final class LanguagePreferences {
         return language.withLock { $0 }
     }
 
-    func updateSystemLanguage(_ preferredLanguages: [String] = Locale.preferredLanguages) {
+    func updateSystemLanguage(_ preferredLanguages: [String] = Language.systemLanguages) {
         system = Language.preferred(preferredLanguages)
         update()
     }

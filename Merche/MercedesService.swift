@@ -1,5 +1,10 @@
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
+#if canImport(CoreGraphics)
 import CoreGraphics
+#endif
 
 enum ECERegion {
     static let bff = "https://bff.emea-prod.mobilesdk.mercedes-benz.com"
@@ -106,7 +111,7 @@ final class MercedesService {
     let imageCache: ImageCache
 
     init(_ config: Connection, session: URLSession? = nil, log: RequestLog = RequestLog(),
-         imageDirectory: URL = ImageCache.standard.directory, locale: Locale = .autoupdatingCurrent) {
+         imageDirectory: URL = ImageCache.standard.directory, locale: Locale = Language.systemLocale) {
         imageCache = ImageCache(directory: imageDirectory)
         self.locale = locale
         self.log = log
@@ -477,6 +482,74 @@ final class MercedesService {
         try await withRefresh(req) { try await listen($0, channel: channel, pendingItems: pendingItems, result: result, receive: receive) }
     }
 
+    /// Delivers one binary frame from the channel and sends its acknowledgements.
+    private func handle(_ data: Data, send: (Data) async throws -> Void,
+                        pendingItems: @escaping @MainActor () -> Data,
+                        result: @escaping @MainActor (CommandResult) -> Void,
+                        receive: @escaping @MainActor (StatusEvent) -> Void) async throws {
+        let frameData = try GarageFrame(data)
+        for event in frameData.events {
+            await receive(event)
+            try Task.checkCancellation()
+            if let acknowledgment = event.acknowledgment { try await send(acknowledgment) }
+        }
+        if frameData.requestsPending { try await send(pendingItems()) }
+        for batch in frameData.commands {
+            for order in batch.results { await result(order) }
+            if let sequence = batch.sequence {
+                let acknowledgment = CommandProtobuf.block(19, CommandProtobuf.integer(1, sequence))
+                try await send(acknowledgment)
+            }
+        }
+    }
+
+    #if os(Linux)
+    // Foundation's WebSocket task needs libcurl's WebSocket support, which Ubuntu 24.04
+    // leaves out, so Linux uses libsoup. See Linux/Shims/SoupChannel.swift.
+    private func listen(_ req: URLRequest, channel: @escaping @MainActor (VehicleControls.Submission?) -> Void,
+                        pendingItems: @escaping @MainActor () -> Data,
+                        result: @escaping @MainActor (CommandResult) -> Void,
+                        receive: @escaping @MainActor (StatusEvent) -> Void) async throws {
+        let ping = ChannelTiming.ping
+        let socket = SoupChannel(request: req, maximumMessageSize: 4 * 1024 * 1024, pingInterval: ping)
+        let id = await log.start(.channel, req)
+        var heartbeat: Task<Void, Never>?
+        defer {
+            heartbeat?.cancel()
+            socket.close()
+        }
+        do {
+            try await withTaskCancellationHandler {
+                try await socket.open(timeout: ChannelTiming.handshake)
+                // Once open, close the channel if pings go unanswered for two intervals.
+                // libsoup sends the first ping one interval after the handshake.
+                heartbeat = Task {
+                    var answered = socket.pongs
+                    while !Task.isCancelled {
+                        do { try await Task.sleep(for: ping * 2) } catch { return }
+                        let now = socket.pongs
+                        if now == answered { return socket.close(failure: URLError(.timedOut)) }
+                        answered = now
+                    }
+                }
+                await log.update(id, tr("Canal abierto"), response: socket.response, sent: req)
+                await channel { data in try await socket.send(data) }
+                while !Task.isCancelled {
+                    let data = try await socket.receive()
+                    try await handle(data, send: socket.send, pendingItems: pendingItems, result: result, receive: receive)
+                }
+            } onCancel: { socket.close() }
+            await channel(nil)
+            await log.update(id, tr("Canal cerrado"), response: socket.response)
+        } catch {
+            await channel(nil)
+            await log.update(id, Task.isCancelled ? tr("Canal cerrado") : error.localizedDescription,
+                             response: socket.response, sent: req)
+            if Task.isCancelled { throw CancellationError() }
+            throw error
+        }
+    }
+    #else
     private func listen(_ req: URLRequest, channel: @escaping @MainActor (VehicleControls.Submission?) -> Void,
                         pendingItems: @escaping @MainActor () -> Data,
                         result: @escaping @MainActor (CommandResult) -> Void,
@@ -497,20 +570,8 @@ final class MercedesService {
                 while !Task.isCancelled {
                     let message = try await socket.receive()
                     if case .data(let data) = message {
-                        let frameData = try GarageFrame(data)
-                        for event in frameData.events {
-                            await receive(event)
-                            try Task.checkCancellation()
-                            if let acknowledgment = event.acknowledgment { try await socket.send(.data(acknowledgment)) }
-                        }
-                        if frameData.requestsPending { try await socket.send(.data(pendingItems())) }
-                        for batch in frameData.commands {
-                            for order in batch.results { await result(order) }
-                            if let sequence = batch.sequence {
-                                let acknowledgment = CommandProtobuf.block(19, CommandProtobuf.integer(1, sequence))
-                                try await socket.send(.data(acknowledgment))
-                            }
-                        }
+                        try await handle(data, send: { try await socket.send(.data($0)) },
+                                         pendingItems: pendingItems, result: result, receive: receive)
                     }
                 }
             } onCancel: { socket.cancel(with: .goingAway, reason: nil) }
@@ -528,9 +589,11 @@ final class MercedesService {
             throw error
         }
     }
+    #endif
     func close() { session.invalidateAndCancel() }
 }
 
+#if !os(Linux)
 private final class ChannelHandshake: RedirectBlocker, URLSessionWebSocketDelegate, @unchecked Sendable {
     let log: RequestLog
     let id: UUID
@@ -578,3 +641,4 @@ private final class ChannelHandshake: RedirectBlocker, URLSessionWebSocketDelega
         }
     }
 }
+#endif

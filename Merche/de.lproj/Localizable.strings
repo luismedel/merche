@@ -11,6 +11,7 @@
 "%@ cuentas" = "%@ Accounts";
 "%@ de %@" = "%@ von %@";
 "%@ elementos" = "%@ Elemente";
+"%@ lecturas" = "%@ Messwerte";
 "%@ muestras" = "%@ Datenpunkte";
 "%@ · Nivel %@ de %@" = "%@ · Stufe %@ von %@";
 ", hora" = ", Stunde";
@@ -33,6 +34,7 @@
 "Abierto" = "Offen";
 "Abierto del todo" = "Ganz geöffnet";
 "Abre el documento en el navegador" = "Öffnet das Dokument im Browser";
+"Abrir en el mapa" = "In Karte öffnen";
 "Abrir en el navegador · " = "Im Browser öffnen · ";
 "Abrir techo solar" = "Schiebedach öffnen";
 "Abrir ventanillas" = "Fenster öffnen";
@@ -52,6 +54,7 @@
 "Aceptado" = "Akzeptiert";
 "Aceptar" = "OK";
 "Acerca de Merche" = "Über Merche";
+"Acercar" = "Vergrößern";
 "Acondicionar batería" = "Batterie konditionieren";
 "Acondicionar batería de alta tensión" = "Hochvoltbatterie konditionieren";
 "Activa" = "Aktiv";
@@ -74,6 +77,7 @@
 "Ajustar techo solar" = "Schiebedach einstellen";
 "Ajustar temperatura por zona" = "Temperatur je Zone einstellen";
 "Ajustar ventanillas" = "Fenster einstellen";
+"Alejar" = "Verkleinern";
 "Alguna abierta" = "Mindestens eine offen";
 "Alias del conductor" = "Fahrername";
 "Alta" = "Erstellt";
@@ -173,6 +177,7 @@
 "Claro" = "Hell";
 "Clase S" = "S-Klasse";
 "Claxon" = "Hupe";
+"Cliente no oficial de Mercedes me. No está afiliado a Mercedes-Benz." = "Inoffizieller Client für Mercedes me. Nicht mit Mercedes-Benz verbunden.";
 "Clima" = "Klima";
 "Climatización" = "Klimatisierung";
 "Climatización del habitáculo" = "Innenraumklima";
@@ -303,6 +308,7 @@
 "El canal del vehículo está desconectado. Pulsa Actualizar para volver a conectarlo." = "Der Fahrzeugkanal ist getrennt. Klicke auf „Aktualisieren“, um die Verbindung wiederherzustellen.";
 "El histórico se crea al recibir lecturas de Mercedes me." = "Der Verlauf beginnt mit den ersten Messwerten von Mercedes me.";
 "El identificador del vehículo no es válido para esta consulta." = "Ungültige Fahrzeugkennung für diese Abfrage.";
+"El llavero está bloqueado. Desbloquéalo y vuelve a intentarlo." = "Der Schlüsselbund ist gesperrt. Entsperre ihn und versuche es erneut.";
 "El mando o sus condiciones han cambiado. Pulsa Actualizar para volver a consultar los mandos." = "Die Funktion oder ihre Voraussetzungen haben sich geändert. Klicke auf „Aktualisieren“, um die Steuerung neu zu laden.";
 "El servicio devolvió datos con un formato inesperado." = "Der Dienst hat Daten in einem unerwarteten Format zurückgegeben.";
 "El servicio rechazó las credenciales de acceso." = "Der Dienst hat die Anmeldedaten abgelehnt.";
@@ -323,6 +329,7 @@
 "En carga" = "Wird geladen";
 "En casa" = "Zu Hause";
 "En curso" = "In Bearbeitung";
+"En el modo de demostración no se puede entrar con Mercedes me." = "Im Demomodus ist keine Anmeldung bei Mercedes me möglich.";
 "En el trabajo" = "Am Arbeitsplatz";
 "En los vehículos compartidos, elige la cuenta junto a la matrícula." = "Wähle bei geteilten Fahrzeugen den Account neben dem Kennzeichen aus.";
 "En marcha" = "Läuft";
@@ -395,6 +402,7 @@
 "Identificadores de las solicitudes" = "Anfragekennungen";
 "Idioma" = "Sprache";
 "Imagen del vehículo" = "Fahrzeugbild";
+"Importar instantánea" = "Momentaufnahme importieren";
 "Importar instantánea…" = "Momentaufnahme importieren…";
 "Inactiva" = "Inaktiv";
 "Inclinación parcial" = "Teilweise gekippt";
@@ -424,6 +432,7 @@
 "La consulta no devolvió datos de consumo." = "Die Abfrage ergab keine Verbrauchsdaten.";
 "La cuenta no tiene acceso a este recurso." = "Dieser Account hat keinen Zugriff auf diese Ressource.";
 "La foto no se descarga en este Mac." = "Das Foto wird nicht auf diesen Mac geladen.";
+"La foto no se descarga en este equipo." = "Das Foto wird nicht auf diesen Computer geladen.";
 "La orden anterior sigue sin confirmación. Comprueba el estado del vehículo antes de enviar otra." = "Der letzte Befehl wurde noch nicht bestätigt. Prüfe den Fahrzeugstatus, bevor du einen weiteren sendest.";
 "La orden se aplicará a todas las puertas." = "Der Befehl gilt für alle Türen.";
 "La sesión ha caducado." = "Die Sitzung ist abgelaufen.";
@@ -513,6 +522,7 @@
 "No se pudo conectar con Mercedes me." = "Keine Verbindung mit Mercedes me möglich.";
 "No se pudo consultar el estado. " = "Der Status konnte nicht abgerufen werden. ";
 "No se pudo consultar la base de este Mac." = "Die Datenbank auf diesem Mac konnte nicht gelesen werden.";
+"No se pudo consultar la base de este equipo." = "Die Datenbank auf diesem Computer konnte nicht gelesen werden.";
 "No se pudo consultar la base local." = "Die lokale Datenbank konnte nicht abgefragt werden.";
 "No se pudo consultar la lista. %@ Introduce el identificador de Mercedes me." = "Die Liste konnte nicht geladen werden. %@ Gib die Mercedes me ID ein.";
 "No se pudo eliminar la copia local de la cuenta." = "Die lokale Kopie des Accounts konnte nicht gelöscht werden.";
@@ -526,6 +536,7 @@
 "No se pudo validar la respuesta." = "Antwort konnte nicht geprüft werden.";
 "Nombre" = "Name";
 "Nombre de la cuenta en este Mac" = "Accountname auf diesem Mac";
+"Nombre de la cuenta en este equipo" = "Accountname auf diesem Computer";
 "Normal" = "Normal";
 "Número" = "Nummer";
 "Número de aplicación" = "Anwendungsnummer";
@@ -624,6 +635,7 @@
 "Salida única" = "Einmalige Abfahrt";
 "Salidas semanales" = "Wöchentliche Abfahrten";
 "Se eliminarán el acceso del llavero y la instantánea de esta cuenta. El histórico seguirá en este Mac." = "Der Schlüsselbundeintrag und die Momentaufnahme dieses Accounts werden gelöscht. Der Verlauf bleibt auf diesem Mac.";
+"Se eliminarán el acceso guardado y la instantánea de esta cuenta. El histórico seguirá en este equipo." = "Die gespeicherte Anmeldung und die Momentaufnahme dieses Accounts werden gelöscht. Der Verlauf bleibt auf diesem Computer.";
 "Secuencia incompleta · actualiza la conexión" = "Unvollständige Sequenz · Verbindung aktualisieren";
 "Segmento" = "Segment";
 "Segundo apellido" = "Zweiter Nachname";
@@ -639,11 +651,14 @@
 "Servicio inactivo" = "Dienst inaktiv";
 "Sesión en el llavero" = "Sitzung im Schlüsselbund";
 "Sesión en este Mac" = "Sitzung auf diesem Mac";
+"Sesión en este equipo" = "Sitzung auf diesem Computer";
+"Sesión guardada" = "Gespeicherte Sitzung";
 "Sesión renovada" = "Sitzung verlängert";
 "Señal" = "Signal";
 "Señal adicional" = "Zusätzliches Signal";
 "Señales" = "Signale";
 "Señales distintas" = "Verschiedene Signale";
+"Señales recibidas" = "Empfangene Signale";
 "Señalizar la posición del vehículo" = "Fahrzeugposition signalisieren";
 "Sin aceptar" = "Nicht akzeptiert";
 "Sin actualizaciones pendientes para esta acción." = "Keine ausstehenden Updates für diese Aktion.";
@@ -670,6 +685,7 @@
 "Sin lecturas disponibles" = "Keine Messwerte verfügbar";
 "Sin lecturas en este periodo." = "Keine Messwerte in diesem Zeitraum.";
 "Sin lecturas guardadas en este Mac." = "Keine Messwerte auf diesem Mac gespeichert.";
+"Sin lecturas guardadas en este equipo." = "Keine Messwerte auf diesem Computer gespeichert.";
 "Sin mandos disponibles" = "Keine Steuerung verfügbar";
 "Sin permiso para consultar este dato." = "Keine Berechtigung zum Abrufen dieser Angabe.";
 "Sin recibir" = "Nicht empfangen";
@@ -730,6 +746,7 @@
 "Tratamiento" = "Anrede";
 "Turquesa" = "Türkis";
 "Título" = "Titel";
+"Ubicación" = "Standort";
 "Una vez" = "Einmal";
 "Una vez y eliminar" = "Einmal und löschen";
 "Unidad %@" = "Einheit %@";

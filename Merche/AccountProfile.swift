@@ -1,5 +1,15 @@
 import Foundation
+#if canImport(ImageIO)
+#if canImport(ImageIO)
 import ImageIO
+#endif
+
+/// A decoded account photo, ready to display.
+typealias AccountPhoto = CGImage
+#else
+/// The encoded account photo. The Linux interface decodes it.
+typealias AccountPhoto = Data
+#endif
 
 typealias AccountFields = [String: JSONValue]
 
@@ -340,6 +350,7 @@ enum AccountResource: String, CaseIterable {
 
     func parse(_ data: Data, subject: String?, partial: Bool = false) throws -> AccountSection {
         if self == .photo {
+            #if canImport(ImageIO)
             guard data.count <= 8 * 1024 * 1024, let source = CGImageSourceCreateWithData(data as CFData, nil),
                   CGImageSourceGetStatus(source) == .statusComplete,
                   let photo = CGImageSourceCreateThumbnailAtIndex(source, 0, [
@@ -348,6 +359,10 @@ enum AccountResource: String, CaseIterable {
                     kCGImageSourceThumbnailMaxPixelSize: 160
                   ] as CFDictionary) else { throw AppError.formatError }
             return .photo(photo)
+            #else
+            guard data.count <= 8 * 1024 * 1024, PixelBuffer(data) != nil else { throw AppError.formatError }
+            return .photo(data)
+            #endif
         }
         let fields = try Self.readFields(data)
         switch self {
@@ -368,7 +383,7 @@ enum AccountResource: String, CaseIterable {
 enum AccountSection {
     case session(SessionData)
     case profile(AccountFields)
-    case photo(CGImage)
+    case photo(AccountPhoto)
     case agreements([AccountAgreement], partial: Bool)
     case openID(AccountFields)
     case failure(AccountResource, String)
@@ -390,7 +405,7 @@ enum AccountSection {
 struct AccountInfo {
     var session: SessionData?
     var profile = AccountProfile()
-    var photo: CGImage?
+    var photo: AccountPhoto?
     var agreements: [AccountAgreement] = []
     var failures: [AccountResource: String] = [:]
 

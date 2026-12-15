@@ -1,5 +1,10 @@
+#if canImport(CryptoKit)
 import CryptoKit
+#endif
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 struct ImageCache {
     static let standard = ImageCache(directory: URL.cachesDirectory.appending(path: "Merche/Imagenes"))

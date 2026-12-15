@@ -7,7 +7,7 @@ My phone isn’t always within reach when I’m at my Mac, and I got tired of lo
 
 Check your vehicle’s range, compare fuel or electricity consumption with the reference average and explore telemetry over time. You can also open a read-only snapshot without an account.
 
-[Screenshots](#screenshots) · [Build the app](#build-the-app) · [Try the sample garage](#try-the-sample-garage) · [Connect an account](#connect-an-account) · [Privacy and local data](#privacy-and-local-data) · [Licence](#licence)
+[Screenshots](#screenshots) · [Build the app](#build-the-app) · [Linux](#linux-preview) · [Try the sample garage](#try-the-sample-garage) · [Connect an account](#connect-an-account) · [Privacy and local data](#privacy-and-local-data) · [Licence](#licence)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/overview-dark.png">
@@ -35,6 +35,51 @@ xcodebuild -project Merche.xcodeproj -scheme Merche \
   -configuration Release -derivedDataPath DerivedData build
 
 open DerivedData/Build/Products/Release/Merche.app
+```
+
+## Linux (preview)
+
+A GTK 4 and libadwaita version for Linux shares the app's models, networking and translations with the Mac app. It has the same overview, vehicle controls, telemetry, history, map and settings.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/linux-overview-dark.png">
+  <img src="docs/linux-overview.png" alt="Merche on Linux with three vehicles in the sidebar and the Mercedes-AMG G 63 overview showing the vehicle photo, quick controls, range, fuel level and consumption">
+</picture>
+
+*Simulated garage on Linux · [Light mode](docs/linux-overview.png) · [Dark mode](docs/linux-overview-dark.png)*
+
+| Vehicle status | Received signals |
+| :---: | :---: |
+| [![EQE 350+ showing electric range, charge level, consumption and tyre pressures around a top view of the car](docs/linux-status.png)](docs/linux-status.png) | [![Telemetry with status indicators, charge comparison, battery history and received signals](docs/linux-telemetry.png)](docs/linux-telemetry.png) |
+| **Remote controls** | **Adjust windows** |
+| [![Controls for climate, charging, doors and windows](docs/linux-controls.png)](docs/linux-controls.png) | [![Window form with a slider for each window and the Mercedes me PIN](docs/linux-form.png)](docs/linux-form.png) |
+| **Accounts** | |
+| [![Two accounts sharing the same EQE in Accounts settings](docs/linux-accounts.png)](docs/linux-accounts.png) | |
+
+Install Swift 6.3 or later from [swift.org](https://www.swift.org/install/linux/) and the development packages. On Fedora:
+
+```sh
+sudo dnf install libadwaita-devel webkitgtk6.0-devel libsoup3-devel glib-networking libsecret-devel \
+  gdk-pixbuf2-devel libarchive-devel sqlite-devel openssl-devel libcurl-devel libuuid-devel libstdc++-static
+```
+
+On Ubuntu 24.04 or Debian, install `libadwaita-1-dev libwebkitgtk-6.0-dev libsoup-3.0-dev glib-networking libsecret-1-dev libgdk-pixbuf-2.0-dev libarchive-dev libsqlite3-dev libssl-dev`.
+
+The live channel for telemetry and remote controls uses libsoup, because some distributions' libcurl, such as Ubuntu 24.04's, has no WebSocket support. glib-networking provides its TLS.
+
+Build and open the app from the repository root. Pass a snapshot to open it directly.
+
+```sh
+swift build -c release
+.build/release/merche "Tests/Sample Garage.json"
+```
+
+Merche signs in through a private WebKitGTK window and stores each account's tokens with the Secret Service (GNOME Keyring or KWallet). It keeps snapshots and history in `~/.local/share/Merche/` and cached images in `~/.cache/Merche/`. The interface language and the account's country follow your locale settings. The map shows OpenStreetMap tiles, fetched only while the map is on screen.
+
+To explore the app without an account, open it with a simulated garage. It never contacts Mercedes me or uses your keyring.
+
+```sh
+MERCHE_DEMO=1 .build/release/merche
 ```
 
 ## Try the sample garage
@@ -193,6 +238,8 @@ xcodebuild -project Merche.xcodeproj -scheme Merche \
   -destination 'platform=macOS' -derivedDataPath DerivedData \
   -parallel-testing-enabled NO test
 ```
+
+On Linux, `LANGUAGE=es swift test` runs the tests that don't depend on SwiftUI. The keychain tests need an unlocked Secret Service, and the tests that build GTK widgets need a display; without one they're skipped, unless `MERCHE_REQUIRE_DISPLAY` is set, as on CI.
 
 The shared test scheme runs UI assertions in Spanish. To regenerate the Xcode project and `Info.plist` after changing [project.yml](project.yml), run `xcodegen generate` with XcodeGen installed.
 

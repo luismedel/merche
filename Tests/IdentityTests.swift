@@ -1,4 +1,10 @@
+#if canImport(CryptoKit)
 import CryptoKit
+#endif
+import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 import XCTest
 @testable import Merche
 

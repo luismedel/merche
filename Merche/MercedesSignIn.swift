@@ -1,4 +1,7 @@
+import Foundation
+#if canImport(SwiftUI)
 import SwiftUI
+#endif
 
 @MainActor
 final class MercedesSignIn: ObservableObject {
@@ -121,7 +124,7 @@ final class MercedesSignIn: ObservableObject {
     private func connect(_ credential: MercedesCredential, sessionID: UUID, account: String, in store: GarageStore) async throws {
         try Task.checkCancellation()
         let cfg = try Connection(base: ECERegion.bff, consumption: "", events: ECERegion.events,
-                                 country: Locale.current.region?.identifier ?? "ES", sessionID: sessionID,
+                                 country: Language.systemRegion ?? "ES", sessionID: sessionID,
                                  preferences: store.defaults, attributes: ECERegion.attributes,
                                  sessionData: { await credential.sessionData() },
                                  refreshAfterRejection: { try await credential.access(afterRejection: $0) }) {
@@ -149,10 +152,12 @@ final class MercedesSignIn: ObservableObject {
     func signIn(in store: GarageStore) {
         guard task == nil else { return }
         if case .file = store.source { return }
+        #if canImport(AppKit)
         guard let window = NSApp.keyWindow ?? NSApp.mainWindow else {
             store.warning = IdentityError.browser.localizedDescription
             return
         }
+        #endif
         phaseKey = "Esperando a Mercedes me…"
         let log = store.newAccessLog()
         let item = keychain.forAccount(UUID().uuidString)
@@ -160,7 +165,11 @@ final class MercedesSignIn: ObservableObject {
             defer { phaseKey = nil; task = nil }
             var step = Step.access
             do {
+                #if canImport(AppKit)
                 let browser = MercedesBrowser(window: window)
+                #else
+                let browser = MercedesBrowser()
+                #endif
                 let (request, code) = try await MercedesAuthRequest.authorize { request in
                     let id = log.start(.browser, request.browserRequest)
                     do {

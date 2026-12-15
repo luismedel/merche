@@ -1,10 +1,16 @@
+import Foundation
+#if canImport(SwiftUI)
 import SwiftUI
+#endif
+#if canImport(ImageIO)
 import ImageIO
+#endif
 
 enum VehicleViewpoint: String {
     case exterior, topView = "cenital"
 }
 
+#if canImport(ImageIO)
 struct TopViewLayer {
     let image: CGImage
     let frameRect: CGRect // Fraction of the body rectangle, including doors that extend past its bounds.
@@ -122,6 +128,7 @@ enum TopViewSilhouette {
         return CGRect(x: x0, y: y0, width: x1 - x0 + 1, height: y1 - y0 + 1)
     }
 }
+#endif
 
 struct ImageReference: Decodable {
     let eTag: String?

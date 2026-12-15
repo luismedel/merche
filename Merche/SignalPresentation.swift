@@ -1,4 +1,7 @@
+import Foundation
+#if canImport(SwiftUI)
 import SwiftUI
+#endif
 
 enum SignalNames {
     static func branchSuffix(_ branch: String) -> String? {
@@ -10,7 +13,7 @@ enum SignalNames {
     }
 
     private static let names: [String: String] = {
-        guard let url = Bundle.main.url(forResource: "TelemetryNames", withExtension: "json"),
+        guard let url = Bundle.resources.url(forResource: "TelemetryNames", withExtension: "json"),
               let data = try? Data(contentsOf: url),
               let table = try? JSONDecoder().decode([String: String].self, from: data) else { return [:] }
         return Dictionary(table.map { (normalize($0.key), $0.value) }, uniquingKeysWith: { current, _ in current })
@@ -38,12 +41,14 @@ struct DisplayState {
         case system(String)
         case asset(ImageResource)
 
+        #if canImport(SwiftUI)
         var image: Image {
             switch self {
             case .system(let name): Image(systemName: name)
             case .asset(let resource): Image(resource)
             }
         }
+        #endif
     }
 
     let text: String

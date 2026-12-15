@@ -1,4 +1,6 @@
+#if canImport(SwiftUI)
 import SwiftUI
+#endif
 
 enum BodyPart: Int {
     case carWindows, roof, doors, lockState, hood, trunk, softTop, fuelFlap, chargingFlap

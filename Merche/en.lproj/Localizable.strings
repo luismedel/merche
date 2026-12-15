@@ -11,6 +11,7 @@
 "%@ cuentas" = "%@ accounts";
 "%@ de %@" = "%@ of %@";
 "%@ elementos" = "%@ items";
+"%@ lecturas" = "%@ readings";
 "%@ muestras" = "%@ samples";
 "%@ · Nivel %@ de %@" = "%@ · Level %@ of %@";
 ", hora" = ", hour";
@@ -33,6 +34,7 @@
 "Abierto" = "Open";
 "Abierto del todo" = "Fully open";
 "Abre el documento en el navegador" = "Opens the document in your browser";
+"Abrir en el mapa" = "Open in map";
 "Abrir en el navegador · " = "Open in browser · ";
 "Abrir techo solar" = "Open sunroof";
 "Abrir ventanillas" = "Open windows";
@@ -52,6 +54,7 @@
 "Aceptado" = "Accepted";
 "Aceptar" = "OK";
 "Acerca de Merche" = "About Merche";
+"Acercar" = "Zoom in";
 "Acondicionar batería" = "Condition battery";
 "Acondicionar batería de alta tensión" = "Condition high-voltage battery";
 "Activa" = "Active";
@@ -74,6 +77,7 @@
 "Ajustar techo solar" = "Adjust sunroof";
 "Ajustar temperatura por zona" = "Set temperature by zone";
 "Ajustar ventanillas" = "Adjust windows";
+"Alejar" = "Zoom out";
 "Alguna abierta" = "At least one open";
 "Alias del conductor" = "Driver alias";
 "Alta" = "Created";
@@ -173,6 +177,7 @@
 "Claro" = "Light";
 "Clase S" = "S-Class";
 "Claxon" = "Horn";
+"Cliente no oficial de Mercedes me. No está afiliado a Mercedes-Benz." = "Unofficial client for Mercedes me. Not affiliated with Mercedes-Benz.";
 "Clima" = "Climate";
 "Climatización" = "Climate control";
 "Climatización del habitáculo" = "Cabin climate";
@@ -303,6 +308,7 @@
 "El canal del vehículo está desconectado. Pulsa Actualizar para volver a conectarlo." = "The vehicle channel is offline. Click Refresh to reconnect.";
 "El histórico se crea al recibir lecturas de Mercedes me." = "History starts when you receive readings from Mercedes me.";
 "El identificador del vehículo no es válido para esta consulta." = "Invalid vehicle ID for this query.";
+"El llavero está bloqueado. Desbloquéalo y vuelve a intentarlo." = "The keyring is locked. Unlock it and try again.";
 "El mando o sus condiciones han cambiado. Pulsa Actualizar para volver a consultar los mandos." = "The control or its requirements have changed. Click Refresh to reload the controls.";
 "El servicio devolvió datos con un formato inesperado." = "The service returned data in an unexpected format.";
 "El servicio rechazó las credenciales de acceso." = "The service rejected the sign-in credentials.";
@@ -323,6 +329,7 @@
 "En carga" = "Charging";
 "En casa" = "At home";
 "En curso" = "In progress";
+"En el modo de demostración no se puede entrar con Mercedes me." = "You can't sign in to Mercedes me in demo mode.";
 "En el trabajo" = "At work";
 "En los vehículos compartidos, elige la cuenta junto a la matrícula." = "For shared vehicles, choose the account next to the registration number.";
 "En marcha" = "Running";
@@ -395,6 +402,7 @@
 "Identificadores de las solicitudes" = "Request identifiers";
 "Idioma" = "Language";
 "Imagen del vehículo" = "Vehicle image";
+"Importar instantánea" = "Import snapshot";
 "Importar instantánea…" = "Import snapshot…";
 "Inactiva" = "Inactive";
 "Inclinación parcial" = "Partly tilted";
@@ -424,6 +432,7 @@
 "La consulta no devolvió datos de consumo." = "The query returned no consumption data.";
 "La cuenta no tiene acceso a este recurso." = "This account doesn’t have access to this resource.";
 "La foto no se descarga en este Mac." = "The photo won’t be downloaded to this Mac.";
+"La foto no se descarga en este equipo." = "The photo won’t be downloaded to this computer.";
 "La orden anterior sigue sin confirmación. Comprueba el estado del vehículo antes de enviar otra." = "The previous command is still unconfirmed. Check the vehicle status before sending another one.";
 "La orden se aplicará a todas las puertas." = "The command applies to all doors.";
 "La sesión ha caducado." = "Your session has expired.";
@@ -513,6 +522,7 @@
 "No se pudo conectar con Mercedes me." = "Couldn’t connect to Mercedes me.";
 "No se pudo consultar el estado. " = "Couldn’t retrieve the status. ";
 "No se pudo consultar la base de este Mac." = "Couldn’t read the database on this Mac.";
+"No se pudo consultar la base de este equipo." = "Couldn’t read the database on this computer.";
 "No se pudo consultar la base local." = "Couldn’t query the local database.";
 "No se pudo consultar la lista. %@ Introduce el identificador de Mercedes me." = "Couldn’t load the list. %@ Enter the Mercedes me ID.";
 "No se pudo eliminar la copia local de la cuenta." = "Couldn’t delete the local copy of the account.";
@@ -526,6 +536,7 @@
 "No se pudo validar la respuesta." = "Couldn’t verify the response.";
 "Nombre" = "Name";
 "Nombre de la cuenta en este Mac" = "Account name on this Mac";
+"Nombre de la cuenta en este equipo" = "Account name on this computer";
 "Normal" = "Normal";
 "Número" = "Number";
 "Número de aplicación" = "Application number";
@@ -624,6 +635,7 @@
 "Salida única" = "Single departure";
 "Salidas semanales" = "Weekly departures";
 "Se eliminarán el acceso del llavero y la instantánea de esta cuenta. El histórico seguirá en este Mac." = "The keychain entry and snapshot for this account will be deleted. Your history will stay on this Mac.";
+"Se eliminarán el acceso guardado y la instantánea de esta cuenta. El histórico seguirá en este equipo." = "The saved sign-in and snapshot for this account will be deleted. Your history will stay on this computer.";
 "Secuencia incompleta · actualiza la conexión" = "Incomplete sequence · Refresh the connection";
 "Segmento" = "Segment";
 "Segundo apellido" = "Second surname";
@@ -639,11 +651,14 @@
 "Servicio inactivo" = "Service inactive";
 "Sesión en el llavero" = "Session in keychain";
 "Sesión en este Mac" = "Session on this Mac";
+"Sesión en este equipo" = "Session on this computer";
+"Sesión guardada" = "Saved session";
 "Sesión renovada" = "Session renewed";
 "Señal" = "Signal";
 "Señal adicional" = "Additional signal";
 "Señales" = "Signals";
 "Señales distintas" = "Distinct signals";
+"Señales recibidas" = "Signals received";
 "Señalizar la posición del vehículo" = "Signal vehicle location";
 "Sin aceptar" = "Not accepted";
 "Sin actualizaciones pendientes para esta acción." = "No updates pending for this action.";
@@ -670,6 +685,7 @@
 "Sin lecturas disponibles" = "No readings available";
 "Sin lecturas en este periodo." = "No readings in this period.";
 "Sin lecturas guardadas en este Mac." = "No readings saved on this Mac.";
+"Sin lecturas guardadas en este equipo." = "No readings saved on this computer.";
 "Sin mandos disponibles" = "No controls available";
 "Sin permiso para consultar este dato." = "You don’t have permission to view this information.";
 "Sin recibir" = "Not received";
@@ -730,6 +746,7 @@
 "Tratamiento" = "Salutation";
 "Turquesa" = "Teal";
 "Título" = "Title";
+"Ubicación" = "Location";
 "Una vez" = "Once";
 "Una vez y eliminar" = "Once and delete";
 "Unidad %@" = "Unit %@";

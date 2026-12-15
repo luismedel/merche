@@ -1,5 +1,7 @@
 import Foundation
+#if canImport(Security)
 import Security
+#endif
 
 struct SavedSession: Codable {
     private enum CodingKeys: String, CodingKey {
@@ -33,6 +35,7 @@ struct MercedesKeychain {
     var account = "Mercedes me"
 
     func forAccount(_ id: String) -> Self { Self(service: service, account: id) }
+#if canImport(Security)
 
     func accounts() throws -> [String] {
         let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
@@ -92,4 +95,5 @@ struct MercedesKeychain {
         let status = SecItemDelete(q as CFDictionary)
         guard status == errSecSuccess || status == errSecItemNotFound else { throw IdentityError.keychain }
     }
+#endif
 }
